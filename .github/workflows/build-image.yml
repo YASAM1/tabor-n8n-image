@@ -1,0 +1,18 @@
+name: build tabor n8n image
+on: { workflow_dispatch: {} }
+permissions: { contents: read, packages: write }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          platforms: linux/amd64
+          tags: ghcr.io/yasam1/tabor-n8n:3.4.4-pdflib-1.17.1
+      - name: smoke test (pdf-lib loads inside the image)
+        run: docker run --rm --entrypoint node ghcr.io/yasam1/tabor-n8n:3.4.4-pdflib-1.17.1 -e "const {PDFDocument}=require('/usr/local/lib/node_modules/n8n/node_modules/pdf-lib');PDFDocument.create().then(d=>console.log('ok',d.getPageCount()))"
