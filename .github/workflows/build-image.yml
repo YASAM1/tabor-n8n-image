@@ -13,6 +13,6 @@ jobs:
           context: .
           push: true
           platforms: linux/amd64
-          tags: ghcr.io/yasam1/tabor-n8n:3.4.4-pdflib-1.17.1
+          tags: ghcr.io/yasam1/tabor-n8n:3.5.6-pdflib-1.17.1
       - name: smoke test (pdf-lib loads inside the image)
-        run: docker run --rm --entrypoint node ghcr.io/yasam1/tabor-n8n:3.4.4-pdflib-1.17.1 -e "const {PDFDocument}=require('/usr/local/lib/node_modules/n8n/node_modules/pdf-lib');PDFDocument.create().then(d=>console.log('ok',d.getPageCount()))"
+        run: docker run --rm --entrypoint node ghcr.io/yasam1/tabor-n8n:3.5.6-pdflib-1.17.1 -e "const {PDFDocument}=require('/usr/local/lib/node_modules/n8n/node_modules/pdf-lib');PDFDocument.create().then(d=>console.log('ok',d.getPageCount()))"

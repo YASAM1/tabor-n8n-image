@@ -1,12 +1,12 @@
 # Charles's n8n on Render + pdf-lib for the Code node (Bates stamping, PDF splitting). PREPARED, NOT APPLIED: needs Masai's approval.
-# Same n8n version and image digest the service runs today (Render deploy dep-dc9jmmm8bjmc73bn8q8g, Dec 4, 2026), so no DB migration happens.
+# n8n 3.5.6 (security patch for GHSA-crff-57pm-j5ph / GHSA-wmc2-39vm-5q69; replaces 3.4.4). Same pdf-lib layer.
 # Multi-stage: pdf-lib is installed with npm in a plain Node image and only the finished node_modules folders are copied,
 # so n8n's own dependency tree is never re-resolved by npm.
 FROM node:22-alpine AS deps
 WORKDIR /deps
 RUN npm init -y >/dev/null && npm install --omit=dev --no-audit --no-fund pdf-lib@1.17.1
 
-FROM docker.io/n8nio/n8n:3.4.4@sha256:7281f487a2a31e0ecc9cb475f99893da3ec02340901d10bc2479b03ee0a4bf29
+FROM docker.io/n8nio/n8n:3.5.6@sha256:9a233a6b05e1265c17b6969e4e8514529981cb2b9711c8b8e3d5be2b6b44eb03
 USER root
 # n8n's internal task runner resolves Code-node modules from n8n's own node_modules.
 COPY --from=deps /deps/node_modules/ /usr/local/lib/node_modules/n8n/node_modules/
